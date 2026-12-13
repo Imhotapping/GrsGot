@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">GrsGot</string>
+
+    <string name="characters">Персонажи</string>
+    <string name="houses">Дома</string>
+    <string name="details">Детали</string>
+
+    <string name="filter_hint">Фильтр по имени или дому</string>
+
+    <string name="member_count">%1$d участников</string>
+
+    <string name="house_members_title">Персонажи дома</string>
+
+    <string name="unknown">Неизвестно</string>
+    <string name="no_house">Без дома</string>
+    <string name="character_photo">Фото персонажа</string>
+
+
+    <string name="error_unknown">Произошла неизвестная ошибка</string>
+    <string name="error_character_not_found">Персонаж не найден</string>
+    <string name="error_no_arguments">Не переданы аргументы навигации</string>
+
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/characterListFragment">
+
+    <fragment
+        android:id="@+id/characterListFragment"
+        android:name="com.example.grsgot.ui.characterlist.CharacterListFragment"
+        android:label="@string/characters" />
+
+    <fragment
+        android:id="@+id/houseListFragment"
+        android:name="com.example.grsgot.ui.houselist.HouseListFragment"
+        android:label="@string/houses" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.example.grsgot.ui.detail.DetailFragment"
+        android:label="@string/details" />
+</navigation>

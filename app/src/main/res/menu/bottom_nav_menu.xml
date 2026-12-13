@@ -1,0 +1,10 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/characterListFragment"
+        android:icon="@drawable/ic_people"
+        android:title="@string/characters" />
+    <item
+        android:id="@+id/houseListFragment"
+        android:icon="@drawable/ic_home"
+        android:title="@string/houses" />
+</menu>

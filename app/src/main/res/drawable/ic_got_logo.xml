@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- иконки ИИ -->
+
+    <!-- ЛЕВОЕ КРЫЛО (перепончатое, с "пальцами" летучей мыши) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 100,150
+                          L 10,110
+                          L 25,125
+                          L 15,135
+                          L 35,145
+                          L 25,155
+                          L 55,158
+                          L 45,168
+                          L 75,168
+                          L 65,178
+                          L 100,160 Z" />
+
+    <!-- ПРАВОЕ КРЫЛО (зеркально) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 140,150
+                          L 230,110
+                          L 215,125
+                          L 225,135
+                          L 205,145
+                          L 215,155
+                          L 185,158
+                          L 195,168
+                          L 165,168
+                          L 175,178
+                          L 140,160 Z" />
+
+    <!-- ТЕЛО -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 100,150
+                          Q 120,143 140,150
+                          Q 145,178 135,198
+                          Q 125,208 115,203
+                          Q 105,193 100,172 Z" />
+
+    <!-- ХВОСТ (изогнутый вниз) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 115,203
+                          Q 110,220 95,228
+                          Q 82,232 75,228
+                          Q 85,222 95,216
+                          Q 108,208 118,195 Z" />
+
+    <!-- ЛЕВАЯ ШЕЯ -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 100,150
+                          Q 80,120 65,90
+                          Q 55,70 45,55
+                          L 55,52
+                          Q 68,70 78,95
+                          Q 90,125 105,145 Z" />
+
+    <!-- ЛЕВАЯ ГОЛОВА (открытая пасть, смотрит вверх-влево) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 45,55
+                          L 28,42
+                          L 22,50
+                          L 30,58
+                          L 22,64
+                          L 32,70
+                          L 42,68
+                          L 55,60
+                          L 55,52 Z" />
+
+    <!-- ЦЕНТРАЛЬНАЯ ШЕЯ -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 105,150
+                          Q 108,115 115,80
+                          L 118,42
+                          L 128,42
+                          L 125,80
+                          Q 122,115 130,150 Z" />
+
+    <!-- ЦЕНТРАЛЬНАЯ ГОЛОВА (открытая пасть, смотрит вверх) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 118,42
+                          L 105,30
+                          L 100,40
+                          L 108,50
+                          L 100,58
+                          L 110,62
+                          L 122,58
+                          L 135,60
+                          L 140,50
+                          L 130,42
+                          L 128,30 Z" />
+
+    <!-- ПРАВАЯ ШЕЯ -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 140,150
+                          Q 160,120 175,90
+                          Q 185,70 195,55
+                          L 185,52
+                          Q 172,70 162,95
+                          Q 150,125 135,145 Z" />
+
+    <!-- ПРАВАЯ ГОЛОВА (открытая пасть, смотрит вверх-вправо) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M 195,55
+                          L 212,42
+                          L 218,50
+                          L 210,58
+                          L 218,64
+                          L 208,70
+                          L 198,68
+                          L 185,60
+                          L 185,52 Z" />
+</vector>
