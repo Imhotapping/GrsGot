@@ -7,6 +7,8 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.grsgot.databinding.ItemHouseBinding
 import com.example.grsgot.domain.model.House
+import com.example.grsgot.R
+
 
 class HouseAdapter(
     private val onClick: (House) -> Unit
@@ -18,8 +20,13 @@ class HouseAdapter(
 
         fun bind(house: House) {
             binding.textHouseName.text = house.name
-            binding.textMemberCount.text = "${house.characters.size} members"
-            binding.root.setOnClickListener { onClick(house) }
+            binding.textMemberCount.text =
+                binding.root.context.getString(R.string.member_count, house.characters.size)
+
+            val listener = android.view.View.OnClickListener { onClick(house) }
+            binding.root.setOnClickListener(listener)
+            binding.root.isClickable = true
+            binding.root.isFocusable = true
         }
     }
 

@@ -1,6 +1,7 @@
 package com.example.grsgot.ui.detail
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,8 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import coil.load
@@ -19,8 +22,6 @@ import com.example.grsgot.util.Resource
 import com.example.grsgot.util.ServiceLocator
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 
 class DetailFragment : Fragment() {
 
@@ -28,13 +29,16 @@ class DetailFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: DetailViewModel by viewModels {
+        val args = requireArguments()
+        val charId = if (args.containsKey(DetailArgs.KEY_CHARACTER_ID))
+            args.getInt(DetailArgs.KEY_CHARACTER_ID) else null
+        val house = args.getString(DetailArgs.KEY_HOUSE_NAME)
+
+        Log.d("DetailArgs", "characterId=$charId, houseName=$house, keys=${args.keySet()}")
+
         viewModelFactory {
             initializer {
-                DetailViewModel(
-                    repository = ServiceLocator.characterRepository,
-                    characterId = readCharacterId(),
-                    houseName = readHouseName()
-                )
+                DetailViewModel(ServiceLocator.characterRepository, charId, house)
             }
         }
     }
@@ -53,17 +57,6 @@ class DetailFragment : Fragment() {
         setupMembersRecycler()
         observeDetail()
     }
-
-
-    private fun readCharacterId(): Int? {
-        val args = requireArguments()
-        return if (args.containsKey(DetailArgs.KEY_CHARACTER_ID))
-            args.getInt(DetailArgs.KEY_CHARACTER_ID) else null
-    }
-
-    private fun readHouseName(): String? =
-        requireArguments().getString(DetailArgs.KEY_HOUSE_NAME)
-
 
     private fun setupMembersRecycler() {
         characterAdapter = CharacterAdapter(::onMemberClicked)
@@ -85,6 +78,7 @@ class DetailFragment : Fragment() {
     }
 
     private fun render(state: Resource<DetailViewModel.DetailData>) {
+        Log.d("DetailRender", "state=$state")
         binding.progressBar.visibility = if (state is Resource.Loading) View.VISIBLE else View.GONE
         binding.textError.visibility = if (state is Resource.Error) View.VISIBLE else View.GONE
 
@@ -104,8 +98,8 @@ class DetailFragment : Fragment() {
     }
 
     private fun showCharacter(character: Character) {
-        binding.characterScroll.visibility = View.VISIBLE
         binding.houseMembersGroup.visibility = View.GONE
+        binding.motionLayout.visibility = View.VISIBLE
 
         binding.textName.text = character.fullName
         binding.textHouse.text = character.house
@@ -114,10 +108,15 @@ class DetailFragment : Fragment() {
             placeholder(android.R.drawable.ic_menu_gallery)
             error(android.R.drawable.ic_menu_gallery)
         }
+
+        binding.motionLayout.progress = 0f
+        binding.motionLayout.transitionToEnd()
     }
 
     private fun showHouse(data: DetailViewModel.DetailData.HouseDetail) {
-        binding.characterScroll.visibility = View.GONE
+        Log.d("DetailRender", "showHouse: '${data.houseName}', members=${data.members.size}")
+
+        binding.motionLayout.visibility = View.GONE
         binding.houseMembersGroup.visibility = View.VISIBLE
 
         binding.textHouseTitle.text = data.houseName

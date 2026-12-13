@@ -1,5 +1,6 @@
 package com.example.grsgot.ui.detail
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.grsgot.data.repository.CharacterRepository
@@ -19,6 +20,7 @@ class DetailViewModel(
     val detail: StateFlow<Resource<DetailData>> = _detail
 
     init {
+        Log.d("DetailVM", "init: characterId=$characterId, houseName=$houseName")
         loadDetail()
     }
 
@@ -27,6 +29,7 @@ class DetailViewModel(
             _detail.value = try {
                 Resource.Success(resolveDetail())
             } catch (e: Exception) {
+                Log.e("DetailVM", "loadDetail failed", e)
                 Resource.Error(e.message ?: "")
             }
         }
@@ -34,18 +37,31 @@ class DetailViewModel(
 
     private suspend fun resolveDetail(): DetailData {
         characterId?.let { return loadCharacter(it) }
-        houseName?.let { return loadHouse(it) }
-        error("")
+        houseName?.takeIf { it.isNotBlank() }?.let { return loadHouse(it) }
+        error("No arguments")
     }
 
     private suspend fun loadCharacter(id: Int): DetailData {
         val character = repository.fetchCharacters().find { it.id == id }
-            ?: error("")
+            ?: error("Character $id not found")
         return DetailData.CharacterDetail(character)
     }
 
     private suspend fun loadHouse(house: String): DetailData {
-        val members = repository.fetchCharacters().filter { it.house == house }
+        val all = repository.fetchCharacters()
+        val query = house.trim()
+
+        val members = all.filter {
+            it.house.trim().equals(query, ignoreCase = true)
+        }
+
+        Log.d("DetailVM", "loadHouse('$query') found ${members.size} of ${all.size}")
+
+        if (members.isEmpty()) {
+            val distinctHouses = all.map { it.house }.distinct().sorted()
+            Log.w("DetailVM", "house '$query' NOT FOUND. Available houses: $distinctHouses")
+        }
+
         return DetailData.HouseDetail(house, members)
     }
 

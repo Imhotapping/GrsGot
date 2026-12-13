@@ -10,6 +10,7 @@ import com.example.grsgot.R
 import com.example.grsgot.databinding.ItemCharacterBinding
 import com.example.grsgot.domain.model.Character
 
+
 class CharacterAdapter(
     private val onClick: (Character) -> Unit
 ) : ListAdapter<Character, CharacterAdapter.CharacterViewHolder>(DiffCallback) {
@@ -22,10 +23,18 @@ class CharacterAdapter(
             binding.textName.text = character.fullName
             binding.textHouse.text = character.house
             binding.imageCharacter.load(character.imageUrl) {
-                placeholder(R.drawable.placeholder)
-                error(R.drawable.placeholder)
+                placeholder(android.R.drawable.ic_menu_gallery)
+                error(android.R.drawable.ic_menu_gallery)
             }
-            binding.root.setOnClickListener { onClick(character) }
+
+            binding.root.setOnClickListener {
+                it.animate().scaleX(0.97f).scaleY(0.97f).setDuration(80)
+                    .withEndAction {
+                        it.animate().scaleX(1f).scaleY(1f).setDuration(80).start()
+                        onClick(character)
+                    }
+                    .start()
+            }
         }
     }
 
